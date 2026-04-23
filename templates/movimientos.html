@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Registrar Movimiento</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label>Equipo</label>
+    <select name="id_equipo" class="form-control">
+      {% for e in equipos %}
+      <option value="{{ e.id_equipo }}">{{ e.codigo }} - {{ e.marca }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Laboratorio Origen</label>
+    <select name="id_origen" class="form-control">
+      {% for l in laboratorios %}
+      <option value="{{ l.id_laboratorio }}">{{ l.nombre }} ({{ l.sede }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Laboratorio Destino</label>
+    <select name="id_destino" class="form-control">
+      {% for l in laboratorios %}
+      <option value="{{ l.id_laboratorio }}">{{ l.nombre }} ({{ l.sede }})</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Cantidad</label>
+    <input type="number" name="cantidad" class="form-control" required>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Mover</button>
+</form>
+{% endblock %}

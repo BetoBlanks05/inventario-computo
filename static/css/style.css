@@ -1,0 +1,201 @@
+/* ======== GENERAL ======== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+  width: 240px;
+  background: #B5121B;
+  color: white;
+  min-height: 100vh;
+  padding: 20px 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.sidebar h4 {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+  background: #8e0f16;
+}
+
+/* ======== MAIN CONTENT ======== */
+.content {
+  margin-left: 260px;
+  padding: 40px;
+}
+
+/* ======== HEADERS ======== */
+h2 {
+  color: #B5121B;
+  border-left: 5px solid #B5121B;
+  padding-left: 10px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* ======== TABLES ======== */
+.table {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.table thead {
+  background: #B5121B;
+  color: white;
+}
+
+.table tbody tr:hover {
+  background-color: #f9dcdc;
+}
+
+/* ======== BUTTONS ======== */
+.btn-primary {
+  background-color: #B5121B;
+  border: none;
+}
+.btn-primary:hover {
+  background-color: #8e0f16;
+}
+
+.btn-success {
+  background-color: #198754;
+  border: none;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  border: none;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+/* ======== FORMS ======== */
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+form label {
+  font-weight: 600;
+  color: #555;
+}
+
+/* ======== HERO (HOME) ======== */
+.hero {
+  position: relative;
+  background: url("../img/edificio.jpg") center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  background: rgba(0,0,0,0.65);
+  color: white;
+  text-align: center;
+  padding: 50px;
+  border-radius: 15px;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  font-weight: 600;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+/* ======== LOGIN PAGE ======== */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #B5121B, #8e0f16);
+}
+
+.login-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-card img {
+  width: 100px;
+  margin-bottom: 20px;
+}
+
+.login-card h2 {
+  color: #B5121B;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.login-card .form-control {
+  border-radius: 8px;
+}
+
+.login-card .btn {
+  width: 100%;
+  font-weight: 600;
+}
+
+/* ======== DASHBOARD CARDS ======== */
+.card {
+  border: none;
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  color: #B5121B;
+  font-weight: bold;
+}
+
+.card i {
+  color: #B5121B;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}

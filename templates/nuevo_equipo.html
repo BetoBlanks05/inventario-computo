@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nuevo Equipo</h2>
+<form method="POST">
+  <input type="text" name="codigo" placeholder="Código" class="form-control mb-2" required>
+  <input type="text" name="marca" placeholder="Marca" class="form-control mb-2">
+  <input type="text" name="modelo" placeholder="Modelo" class="form-control mb-2">
+  <input type="text" name="serie" placeholder="Serie" class="form-control mb-2">
+
+  <select name="id_categoria" class="form-control mb-2">
+    {% for c in categorias %}
+    <option value="{{ c.id_categoria }}">{{ c.nombre }}</option>
+    {% endfor %}
+  </select>
+
+  <select name="id_estado" class="form-control mb-2">
+    {% for s in estados %}
+    <option value="{{ s.id_estado }}">{{ s.nombre }}</option>
+    {% endfor %}
+  </select>
+
+  <select name="id_campus" class="form-control mb-2">
+    {% for cp in campus %}
+    <option value="{{ cp.id_campus }}">{{ cp.nombre }}</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

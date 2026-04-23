@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Registro Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <h2>Crear cuenta de Administrador</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Matrícula</label>
+      <input type="text" name="matricula" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Contraseña</label>
+      <input type="password" name="password" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Clave secreta</label>
+      <input type="password" name="secret_key" class="form-control" required>
+      <small class="form-text text-muted">Solo los autorizados conocen esta clave.</small>
+    </div>
+    <button type="submit" class="btn btn-danger">Crear Admin</button>
+  </form>
+</div>
+{% endblock %}

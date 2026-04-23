@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Editar Equipo{% endblock %}
+{% block content %}
+<h2>Editar Equipo</h2>
+
+<form method="POST">
+  <div class="mb-3">
+    <label>Código</label>
+    <input type="text" name="codigo" class="form-control" value="{{ equipo.codigo }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Marca</label>
+    <input type="text" name="marca" class="form-control" value="{{ equipo.marca }}">
+  </div>
+  <div class="mb-3">
+    <label>Modelo</label>
+    <input type="text" name="modelo" class="form-control" value="{{ equipo.modelo }}">
+  </div>
+  <div class="mb-3">
+    <label>Serie</label>
+    <input type="text" name="serie" class="form-control" value="{{ equipo.serie }}">
+  </div>
+  <div class="mb-3">
+    <label>Categoría</label>
+    <select name="id_categoria" class="form-control" required>
+      {% for cat in categorias %}
+        <option value="{{ cat.id_categoria }}" {% if equipo.id_categoria == cat.id_categoria %}selected{% endif %}>
+          {{ cat.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Estado</label>
+    <select name="id_estado" class="form-control" required>
+      {% for est in estados %}
+        <option value="{{ est.id_estado }}" {% if equipo.id_estado == est.id_estado %}selected{% endif %}>
+          {{ est.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Campus</label>
+    <select name="id_campus" class="form-control" required>
+      {% for cam in campus %}
+        <option value="{{ cam.id_campus }}" {% if equipo.id_campus == cam.id_campus %}selected{% endif %}>
+          {{ cam.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success">Guardar cambios</button>
+  <a href="{{ url_for('equipos.listar_equipos') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

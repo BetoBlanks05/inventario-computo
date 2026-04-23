@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Equipos</h2>
+<a href="{{ url_for('equipos.nuevo_equipo') }}" class="btn btn-success mb-3">Nuevo Equipo</a>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Código</th>
+      <th>Marca</th>
+      <th>Modelo</th>
+      <th>Serie</th>
+      <th>Categoría</th>
+      <th>Estado</th>
+      <th>Campus</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in equipos %}
+    <tr>
+      <td>{{ e.codigo }}</td>
+      <td>{{ e.marca }}</td>
+      <td>{{ e.modelo }}</td>
+      <td>{{ e.serie }}</td>
+      <td>{{ e.categoria.nombre if e.categoria else '' }}</td>
+      <td>{{ e.estado.nombre if e.estado else '' }}</td>
+      <td>{{ e.campus.nombre if e.campus else '' }}</td>
+      <td>
+        <a href="{{ url_for('equipos.editar_equipo', id=e.id_equipo) }}" class="btn btn-warning btn-sm">Editar</a>
+        <form action="{{ url_for('equipos.eliminar_equipo', id=e.id_equipo) }}" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

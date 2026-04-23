@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Historial de Movimientos</h2>
+<a href="{{ url_for('historial.exportar_historial') }}" class="btn btn-success mb-3">
+    Descargar Historial
+</a>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Equipo</th><th>Origen</th><th>Destino</th><th>Cantidad</th><th>Usuario</th><th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for mov, eq, origen, destino, usr in movimientos %}
+    <tr>
+      <td>{{ eq.codigo }} - {{ eq.marca }}</td>
+      <td>{{ origen.nombre }}</td>
+      <td>{{ destino.nombre }}</td>
+      <td>{{ mov.cantidad }}</td>
+      <td>{{ usr.nombre }}</td>
+      <td>{{ mov.fecha }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

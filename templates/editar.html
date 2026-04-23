@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Editar Usuario{% endblock %}
+{% block content %}
+<h2>Editar Usuario</h2>
+
+<form method="POST">
+  <div class="mb-3">
+    <label>Nombre</label>
+    <input type="text" name="nombre" class="form-control" value="{{ usuario.nombre }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Matrícula</label>
+    <input type="text" name="matricula" class="form-control" value="{{ usuario.matricula }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Rol</label>
+    <select name="rol" class="form-control" required>
+      <option value="ADMIN" {% if usuario.rol == 'ADMIN' %}selected{% endif %}>Administrador</option>
+      <option value="AUXILIAR" {% if usuario.rol == 'AUXILIAR' %}selected{% endif %}>AUXILIAR</option>
+      <option value="VISITANTE" {% if usuario.rol == 'VISITANTE' %}selected{% endif %}>VISITANTE</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+  <a href="{{ url_for('usuarios.listar_usuarios') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

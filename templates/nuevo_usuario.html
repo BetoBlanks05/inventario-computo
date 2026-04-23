@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Usuario{% endblock %}
+{% block content %}
+<h2>Agregar Nuevo Usuario</h2>
+
+<form method="POST">
+  <div class="mb-3">
+    <label>Nombre</label>
+    <input type="text" name="nombre" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Matrícula</label>
+    <input type="text" name="matricula" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Contraseña</label>
+    <input type="password" name="password" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Rol</label>
+    <select name="rol" class="form-control" required>
+      <option value="AUXILIAR">AUXILIAR</option>
+      <option value="VISITANTE">VISITANTE</option>
+      <option value="ADMIN">ADMIN</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-success">Crear</button>
+  <a href="{{ url_for('usuarios.listar_usuarios') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

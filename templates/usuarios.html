@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Usuarios{% endblock %}
+{% block content %}
+<h2>Lista de Usuarios</h2>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Matrícula</th>
+      <th>Rol</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for usuario in usuarios %}
+    <tr>
+      <td>{{ usuario.id_usuario }}</td>
+      <td>{{ usuario.nombre }}</td>
+      <td>{{ usuario.matricula }}</td>
+      <td>{{ usuario.rol }}</td>
+      <td>
+        <a href="{{ url_for('usuarios.editar_usuario', id=usuario.id_usuario) }}" class="btn btn-primary btn-sm">Editar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{{ url_for('usuarios.nuevo_usuario') }}" class="btn btn-success">Agregar Usuario</a>
+{% endblock %}

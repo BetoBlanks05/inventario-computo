@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nuevo Registro de Inventario</h2>
+<form method="POST">
+  <select name="id_equipo" class="form-control mb-2">
+    {% for e in equipos %}
+    <option value="{{ e.id_equipo }}">{{ e.codigo }} - {{ e.marca }}</option>
+    {% endfor %}
+  </select>
+  <select name="id_laboratorio" class="form-control mb-2">
+    {% for l in laboratorios %}
+    <option value="{{ l.id_laboratorio }}">{{ l.nombre }} ({{ l.sede }})</option>
+    {% endfor %}
+  </select>
+  <input type="number" name="cantidad" placeholder="Cantidad" class="form-control mb-2" required>
+  <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+{% endblock %}

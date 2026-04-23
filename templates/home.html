@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<div class="hero">
+  <div class="hero-overlay">
+    <div>
+      <h1>Bienvenido al Sistema de Inventario</h1>
+      <p>Gestiona equipos, inventario y movimientos desde un solo lugar</p>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-primary mt-3">Iniciar Sesión</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
